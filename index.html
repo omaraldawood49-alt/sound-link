@@ -18,7 +18,7 @@ async function go(){
   try{url=(await get(`https://api.github.com/repos/${repo}/contents/link.json`,{headers:{Accept:'application/vnd.github.raw+json'}})).url}
   catch{try{url=(await get(`https://raw.githubusercontent.com/${repo}/main/link.json`)).url}catch{return say('تعذّر الاتصال. تأكد من الإنترنت.')}}
   if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return say('عنوان اللابتوب غير جاهز بعد.')
-  try{await fetch(url,{mode:'no-cors',signal:AbortSignal.timeout(15000)})}
+  try{await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)})}
   catch{return say('اللابتوب غير متصل الآن. تأكد أنه يعمل وعلى الشاحن، ثم حاول.')}
   location.replace(url+'/?k='+encodeURIComponent(key))
 }

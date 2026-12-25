@@ -19,7 +19,7 @@ async function go(){
   catch{try{url=(await get(`https://raw.githubusercontent.com/${repo}/main/link.json`)).url}catch{return say('تعذّر الاتصال. تأكد من الإنترنت.')}}
   if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return say('عنوان اللابتوب غير جاهز بعد.')
   try{await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)})}
-  catch{return say('اللابتوب غير متصل الآن. تأكد أنه يعمل وعلى الشاحن، ثم حاول.')}
+  catch{setTimeout(go,30000);return say('اللابتوب لا يرد الآن. تأكد أنه يعمل وعلى الشاحن. أعيد المحاولة كل نصف دقيقة.')}
   location.replace(url+'/?k='+encodeURIComponent(key))
 }
 go()

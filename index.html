@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فاصل الصوت</title>
+<style>:root{color-scheme:light dark}body{font:1.1rem/1.8 "Segoe UI",Tahoma,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;padding:1rem;text-align:center}button{font:inherit;padding:.4rem 1.2rem}</style>
+<main><p id="m" role="status">أفتح البرنامج على اللابتوب…</p><button id="b" hidden>حاول مرة أخرى</button></main>
+<script>
+// The key stays after # in the address, so it never reaches GitHub.
+const repo='omaraldawood49-alt/sound-link',key=location.hash.slice(1)
+const say=t=>{m.textContent=t;b.hidden=false}
+b.onclick=()=>location.reload()
+const get=async(u,o)=>{const r=await fetch(u,{cache:'no-store',...o});if(!r.ok)throw 0;return r.json()}
+async function go(){
+  if(!key)return say('الرابط ناقص. افتحه كاملًا كما وصلك.')
+  let url
+  try{url=(await get(`https://api.github.com/repos/${repo}/contents/link.json`,{headers:{Accept:'application/vnd.github.raw+json'}})).url}
+  catch{try{url=(await get(`https://raw.githubusercontent.com/${repo}/main/link.json`)).url}catch{return say('تعذّر الاتصال. تأكد من الإنترنت.')}}
+  if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return say('عنوان اللابتوب غير جاهز بعد.')
+  try{await fetch(url,{mode:'no-cors',signal:AbortSignal.timeout(15000)})}
+  catch{return say('اللابتوب غير متصل الآن. تأكد أنه يعمل وعلى الشاحن، ثم حاول.')}
+  location.replace(url+'/?k='+encodeURIComponent(key))
+}
+go()
+</script>
+</html>
